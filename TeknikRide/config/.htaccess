@@ -1,0 +1,3 @@
+<FilesMatch "^(database\.local\.php|.*\.ini)$">
+    Require all denied
+</FilesMatch>

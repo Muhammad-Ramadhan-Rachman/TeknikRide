@@ -1,0 +1,1 @@
+.admin-kpis{grid-template-columns:repeat(5,1fr)}.admin-action{padding:15px 18px;border:1px solid var(--border);background:#fff;border-radius:12px;color:var(--text);font-weight:700}.admin-action:hover{border-color:var(--green);color:var(--green)}@media(max-width:850px){.admin-kpis{grid-template-columns:repeat(2,1fr)}}

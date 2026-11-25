@@ -1,0 +1,5 @@
+/config/database.local.php
+/uploads/private/*
+!/uploads/private/.gitkeep
+.DS_Store
+Thumbs.db
