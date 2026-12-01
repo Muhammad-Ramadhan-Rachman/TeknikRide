@@ -17,9 +17,10 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 $password = rtrim(strtr(base64_encode(random_bytes(24)), '+/', '-_'), '=');
 
 $statement = $pdo->prepare(
-    'INSERT INTO users (full_name, user_type, identity_number, email, phone, password_hash, role)
-     VALUES (:name, "staf", :identity, :email, "", :hash, "admin")
-     ON DUPLICATE KEY UPDATE full_name = VALUES(full_name), password_hash = VALUES(password_hash), role = "admin"'
+    'INSERT INTO users (full_name, user_type, identity_number, email, phone, password_hash, role, email_verified, email_verified_at)
+     VALUES (:name, "staf", :identity, :email, "", :hash, "admin", 1, NOW())
+     ON DUPLICATE KEY UPDATE full_name = VALUES(full_name), password_hash = VALUES(password_hash),
+         role = "admin", email_verified = 1, email_verified_at = NOW()'
 );
 $statement->execute([
     'name' => $name,

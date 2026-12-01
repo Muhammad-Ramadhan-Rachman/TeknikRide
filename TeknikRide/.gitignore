@@ -1,5 +1,7 @@
 /config/database.local.php
+/config/mail.local.php
 /uploads/private/*
 !/uploads/private/.gitkeep
+/vendor/
 .DS_Store
 Thumbs.db

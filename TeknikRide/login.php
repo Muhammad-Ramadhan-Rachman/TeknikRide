@@ -16,12 +16,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Masukkan email dan password yang valid.';
     } else {
         $statement = $pdo->prepare(
-            'SELECT u.id, u.full_name, u.email, u.password_hash, u.role, u.is_active, dp.status AS driver_status
+            'SELECT u.id, u.full_name, u.email, u.password_hash, u.role, u.is_active, u.email_verified, dp.status AS driver_status
              FROM users u LEFT JOIN driver_profiles dp ON dp.user_id = u.id WHERE u.email = :email LIMIT 1'
         );
         $statement->execute(['email' => $email]);
         $user = $statement->fetch();
         if ($user && (int)$user['is_active'] === 1 && password_verify($password, $user['password_hash'])) {
+            if ((int)$user['email_verified'] !== 1) {
+                $_SESSION['pending_verification_email'] = $user['email'];
+                flash('info', 'Email belum diverifikasi. Masukkan kode OTP untuk mengaktifkan akun.');
+                redirect('verify_email.php');
+            }
             session_regenerate_id(true);
             unset($_SESSION['csrf_token']);
             unset($user['password_hash']);
