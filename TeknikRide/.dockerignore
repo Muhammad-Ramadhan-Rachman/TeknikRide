@@ -1,0 +1,10 @@
+.git
+.gitignore
+vendor
+uploads/private/*
+!uploads/private/.htaccess
+config/database.local.php
+config/mail.local.php
+*.zip
+.DS_Store
+Thumbs.db
