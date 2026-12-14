@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 
+# Pastikan hanya satu MPM (prefork) yang aktif, supaya Apache tidak error "More than one MPM loaded"
+rm -f /etc/apache2/mods-enabled/mpm_event.load /etc/apache2/mods-enabled/mpm_event.conf
+rm -f /etc/apache2/mods-enabled/mpm_worker.load /etc/apache2/mods-enabled/mpm_worker.conf
+[ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || a2enmod mpm_prefork >/dev/null
+
 # 1) Apache harus mendengarkan port yang diberikan Railway ($PORT)
 PORT="${PORT:-80}"
 sed -ri "s/Listen 80/Listen ${PORT}/" /etc/apache2/ports.conf
